@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import API_BASE_URL from "../api";
 import CampaignDropdown from "./CampaignDropdown";
 import MarkdownResult from "./MarkdownResult";
 
@@ -20,7 +21,7 @@ function CampaignGenerator() {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/api/ai/campaign-generator",
+        `${API_BASE_URL}/api/ai/campaign-generator`,
         {
           method: "POST",
           headers: {
@@ -54,7 +55,7 @@ function CampaignGenerator() {
   useEffect(() => {
     async function loadCampaigns() {
       try {
-        const response = await fetch("http://localhost:3000/campaigns", {
+        const response = await fetch(`${API_BASE_URL}/campaigns`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,

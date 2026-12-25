@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import API_BASE_URL from "../api";
 
 function MyCampaigns() {
   const [campaigns, setCampaigns] = useState([]);
@@ -7,7 +8,7 @@ function MyCampaigns() {
 
   const handleCampaigns = async () => {
     try {
-      const response = await fetch("http://localhost:3000/campaigns", {
+      const response = await fetch(`${API_BASE_URL}/campaigns`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -30,7 +31,7 @@ function MyCampaigns() {
 
   const handleDelete = async (id) => {
     try {
-      const response = await fetch(`http://localhost:3000/campaigns/${id}`, {
+      const response = await fetch(`${API_BASE_URL}/campaigns/${id}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -58,7 +59,7 @@ function MyCampaigns() {
   const handleUpdate = async () => {
     try {
       const response = await fetch(
-        `http://localhost:3000/campaigns/${editCampaign._id}`,
+        `${API_BASE_URL}/campaigns/${editCampaign._id}`,
         {
           method: "PUT",
           headers: {
@@ -94,7 +95,7 @@ function MyCampaigns() {
   useEffect(() => {
     async function loadCampaigns() {
       try {
-        const response = await fetch("http://localhost:3000/campaigns", {
+        const response = await fetch(`${API_BASE_URL}/campaigns`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,

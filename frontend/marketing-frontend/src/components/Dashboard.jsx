@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import API_BASE_URL from "../api";
 
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
@@ -25,7 +26,7 @@ function Dashboard({ setPage }) {
   useEffect(() => {
     const fetchCampaigns = async () => {
       try {
-        const response = await fetch("http://localhost:3000/campaigns", {
+        const response = await fetch(`${API_BASE_URL}/campaigns`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
