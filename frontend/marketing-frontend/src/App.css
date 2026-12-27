@@ -180,6 +180,16 @@
   font-size: 12px;
   line-height: 1.5;
 }
+.form-success {
+  margin: 15px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #b7e1c1;
+  border-radius: 8px;
+  background: #f1fbf3;
+  color: #237a3b;
+  font-size: 12px;
+  line-height: 1.5;
+}
 
 @media (max-width: 480px) {
   .signup-page { padding: 20px 15px; }

@@ -48,7 +48,7 @@ function Signup({ setPage }) {
       const data = await response.json();
 
       if (response.ok) {
-        setPage("login");
+        setMessage("Account created successfully! You can now log in.");
       } else {
         setMessage(data.message || "Unable to create your account. Please try again.");
       }
@@ -122,7 +122,14 @@ function Signup({ setPage }) {
           </div>
         </div>
 
-        {message && <p className="form-error" role="alert">{message}</p>}
+        {message && (
+          <p
+            className={message === "Account created successfully! You can now log in." ? "form-success" : "form-error"}
+            role={message === "Account created successfully! You can now log in." ? "status" : "alert"}
+          >
+            {message}
+          </p>
+        )}
         <button className="signup-submit" type="submit">Create account <span aria-hidden="true">↗</span></button>
         </form>
         <p className="signup-login-prompt">
