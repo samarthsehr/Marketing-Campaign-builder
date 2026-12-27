@@ -48,7 +48,9 @@ function Signup({ setPage }) {
       const data = await response.json();
 
       if (response.ok) {
-        setMessage("Account created successfully! You can now log in.");
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("userName", data.user.name);
+        setPage("dashboard");
       } else {
         setMessage(data.message || "Unable to create your account. Please try again.");
       }
